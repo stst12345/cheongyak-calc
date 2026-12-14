@@ -50,6 +50,8 @@ python3 tests/test_ui.py       # 브라우저에서 입력→결과 반영, 저�
 3. `app.js`의 `RATES_FALLBACK`(같은 파일을 못 불러올 때 쓰는 기본값)과 `RATES_VERSION`을 같이 고칩니다. `python3 tests/test_rates.py`가 둘이 어긋나면 실패시킵니다.
 4. `git add -A && git commit -m "rates: 2026-12-15 공시 반영" && git push` → Cloudflare Pages 자동 배포.
 
+`app.js`·`style.css`를 고쳤다면 `index.html`의 `?v=YYYYMMDD`도 같은 날짜로 올려야 방문자 브라우저가 예전 파일을 쓰지 않습니다(`_headers`가 정적 파일을 1시간 캐시).
+
 ## 변경 이력
 
 - 2026-12-14: `04 금리 시세 & 대출 바로가기` 섹션 추가(`data/rates.json` 기반). 은행 5곳 공시 금리 표 + 정책모기지 2종 카드, ‘이 금리로 계산기 적용’ 버튼으로 대출 계산기 금리 슬라이더 연동. FAQ 1건, 광고 슬롯 3곳 유지.
