@@ -30,6 +30,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RATES_PATH = ROOT / "data" / "rates.json"
 APP_PATH = ROOT / "app.js"
+HTML_PATH = ROOT / "index.html"
 
 API_URL = "https://finlife.fss.or.kr/finlifeapi/mortgageLoanProductsSearch.json"
 API_URL_HTTP = "http://finlife.fss.or.kr/finlifeapi/mortgageLoanProductsSearch.json"  # 문서에 적힌 주소, https 가 막힐 때 대체
@@ -321,6 +322,24 @@ def dump_json(data):
     ) + "\n"
 
 
+def patch_html(data):
+    """자바스크립트 없이 읽히는 기본 텍스트(기준일·출처)도 같은 값으로 맞춥니다."""
+    source = HTML_PATH.read_text(encoding="utf-8")
+    source = re.sub(
+        r'(<b id="rates-updated">)[^<]*(</b>)',
+        lambda m: f"{m.group(1)}{data['updatedAt']}{m.group(2)}",
+        source,
+        count=1,
+    )
+    source = re.sub(
+        r'(<p class="rates-src" id="rates-source">)[^<]*(</p>)',
+        lambda m: f"{m.group(1)}{data['sourceSummary']}{m.group(2)}",
+        source,
+        count=1,
+    )
+    return source
+
+
 def patch_app_js(data):
     source = APP_PATH.read_text(encoding="utf-8")
     block = render_app_block(data)
@@ -385,7 +404,8 @@ def main(argv=None):
 
     RATES_PATH.write_text(dump_json(data), encoding="utf-8")
     APP_PATH.write_text(patch_app_js(data), encoding="utf-8")
-    print(f"\n저장 완료: {RATES_PATH.relative_to(ROOT)}, {APP_PATH.name}")
+    HTML_PATH.write_text(patch_html(data), encoding="utf-8")
+    print(f"\n저장 완료: {RATES_PATH.relative_to(ROOT)}, {APP_PATH.name}, {HTML_PATH.name}")
     return 0
 
 

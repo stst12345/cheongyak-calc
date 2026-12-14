@@ -137,7 +137,12 @@ def main():
     check("폴백 은행 금리", [b["fixedRange"] + b["variableRange"] for b in fallback["banks"]],
           [b["fixedRange"] + b["variableRange"] for b in data["banks"]])
 
-    print("\n[4] 안전장치")
+    print("\n[4] index.html 기본 텍스트")
+    html = UR.patch_html(data)
+    check("기본 기준일", '<b id="rates-updated">2026-12-14</b>' in html, True)
+    check("기본 출처", f'id="rates-source">{data["sourceSummary"]}</p>' in html, True)
+
+    print("\n[5] 안전장치")
     odd = sample_result()
     for option in odd["optionList"]:
         if (option["fin_co_no"] == "0010927" and option["mrtg_type_nm"] == "아파트"
@@ -147,7 +152,7 @@ def main():
     _, changed2, _warn2 = UR.build_rates(current, [odd], today)
     check("급변 감지", any("KB국민" in line for line in changed2), True)
 
-    print("\n[5] API 오류 처리")
+    print("\n[6] API 오류 처리")
     try:
         UR._check_err({"err_cd": "010", "err_msg": "미등록 인증키"})
         check("미등록 인증키 예외", "no raise", "raise")
