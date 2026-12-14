@@ -1,0 +1,62 @@
+name: 주담대 금리 자동 갱신
+
+# 매일 08:30 KST(23:30 UTC)에 금융감독원 금융상품한눈에 오픈API에서 주택담보대출 공시 금리를
+# 받아 data/rates.json 과 app.js(RATES_FALLBACK·RATES_VERSION)를 갱신하고 커밋·푸시합니다.
+# 푸시하면 Cloudflare Pages 가 자동 배포합니다. 수동 실행은 Actions 탭의 Run workflow.
+
+on:
+  schedule:
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rates
+  cancel-in-progress: false
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 테스트 의존성 설치
+        run: pip install --quiet quickjs
+
+      - name: 금리 갱신
+        env:
+          FINLIFE_API_KEY: ${{ secrets.FINLIFE_API_KEY }}
+        run: |
+          if [ -z "${FINLIFE_API_KEY}" ]; then
+            echo "::notice title=금리 갱신 건너뜀::저장소 시크릿 FINLIFE_API_KEY 가 없어 오늘은 건너뜁니다."
+            exit 0
+          fi
+          python3 scripts/update_rates.py
+
+      - name: 테스트
+        run: |
+          python3 tests/test_calc.py
+          python3 tests/test_rates.py
+          python3 tests/test_update_rates.py
+
+      - name: 변경이 있으면 커밋·푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rates.json app.js index.html
+          if git diff --cached --quiet; then
+            echo "바뀐 내용이 없어 커밋하지 않습니다."
+            exit 0
+          fi
+          TODAY=$(TZ=Asia/Seoul date +%F)
+          git commit -m "chore(rates): 주담대 금리 자동 갱신 ${TODAY}"
+          git push
