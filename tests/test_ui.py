@@ -82,6 +82,34 @@ def main():
         pg.click("input[name=homes][value='1']")
         pg.uncheck("#first-home")
 
+        print("\n[UI] 금리 시세 · 대출 바로가기")
+        check("기준일 배지", pg.inner_text("#rates-updated"), "2026-12-14")
+        check("은행 5곳 행", pg.eval_on_selector_all("#rate-bank-body tr", "els => els.length"), 5)
+        check("정책모기지 카드 2개", pg.eval_on_selector_all(".policy-card", "els => els.length"), 2)
+        check("KB국민 고정금리", pg.inner_text("#rate-bank-body tr:nth-child(1) td:nth-child(2) .rate-val"), "4.79~5.29%")
+        check("우리은행 변동금리", pg.inner_text("#rate-bank-body tr:nth-child(4) td:nth-child(3) .rate-val"), "4.32~5.52%")
+        check("정책모기지 최저 표시", pg.inner_text("#stat-policy"), "2.85%")
+        check("공식 링크 5개", pg.eval_on_selector_all(".rate-link[href^='https://']", "els => els.length"), 5)
+
+        pg.click("#rate-bank-body tr:nth-child(1) td:nth-child(2) .rate-apply")
+        pg.wait_for_timeout(250)
+        check("적용 → 금리 슬라이더(중간값 5.04→0.05 단위 5.05)", pg.input_value("#rate"), "5.05")
+        check("적용 → 금리 표시", pg.inner_text("#rate-out"), "5.05%")
+        check("적용 → 대출 계산 반영", pg.inner_text("#loan-amount") != "-", True)
+
+        pg.click(".policy-card:nth-child(2) .rate-apply")
+        pg.wait_for_timeout(250)
+        check("보금자리론 적용 → 5.20%", pg.input_value("#rate"), "5.2")
+
+        # 원래 금리로 복귀
+        pg.eval_on_selector("#rate", "el => { el.value = '4.9'; el.dispatchEvent(new Event('input', { bubbles: true })); }")
+        pg.wait_for_timeout(150)
+
+        # 데이터를 못 불러왔을 때의 폴백 렌더링
+        pg.evaluate("() => window.__DIAG.renderRates(window.__DIAG.RATES_FALLBACK)")
+        pg.wait_for_timeout(150)
+        check("폴백 렌더 행 수", pg.eval_on_selector_all("#rate-bank-body tr", "els => els.length"), 5)
+
         print("\n[UI] 체크리스트 저장")
         pg.click("label.check-item:has(input[data-key=c3])")
         pg.reload()
@@ -97,7 +125,8 @@ def main():
         print("\n[UI] 레이아웃")
         for w, label in [(1440, "데스크톱"), (768, "태블릿"), (390, "모바일")]:
             pg.set_viewport_size({"width": w, "height": 900})
-            pg.wait_for_timeout(250)
+            pg.reload()  # 실제 사용자처럼 해당 화면 폭에서 처음부터 불러온 상태로 측정
+            pg.wait_for_timeout(600)
             over = pg.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
             check(f"{label} 가로 넘침 없음", over <= 0, True)
 
@@ -112,6 +141,8 @@ def main():
         pg2.wait_for_timeout(700)
         pg2.screenshot(path=str(SHOTS / "20-cheongyak-calc-desktop.png"), full_page=True)
         print("  saved 20-cheongyak-calc-desktop.png")
+        pg2.locator("#rates").screenshot(path=str(SHOTS / "24-cheongyak-rates-board.png"))
+        print("  saved 24-cheongyak-rates-board.png")
         pg2.screenshot(path=str(SHOTS / "22-cheongyak-calc-hero.png"), clip={"x": 0, "y": 0, "width": 1440, "height": 980})
         print("  saved 22-cheongyak-calc-hero.png")
         ctx2.close()

@@ -124,8 +124,8 @@ a{color:inherit}
 .mini-note b{color:#f6cf8a}
 
 /* ad units */
-.ad-wrap{margin:26px auto;min-height:92px}
-.ad-wrap .adsbygoogle{display:block;width:100%;min-height:92px}
+.ad-wrap{margin:26px auto;min-height:92px;overflow:hidden}
+.ad-wrap .adsbygoogle{display:block;width:100%;min-height:92px;max-width:100%}
 
 /* section heads */
 .tool,.section{padding:64px 0;scroll-margin-top:80px}
@@ -395,4 +395,116 @@ input[type=range]{flex:1;accent-color:var(--brand);height:28px}
   .site-head,.ad-wrap,.hero-cta,.form-actions,.site-foot,.check-progress{display:none}
   body{background:#fff}
   .card,.result-card{box-shadow:none;border-color:#ccc;break-inside:avoid}
+}
+
+/* ===== 04 금리 시세 & 대출 바로가기 ===== */
+.rates-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.rates-badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--brand);
+  background:var(--brand-soft);border:1px solid #d8e5ef;padding:7px 12px;border-radius:999px;line-height:1.2;
+}
+.rates-badge b{font-weight:800;font-variant-numeric:tabular-nums}
+.rates-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px rgba(24,106,78,.14);flex:0 0 auto}
+.rates-src{font-size:12px;color:var(--ink-3);line-height:1.5;max-width:52em}
+
+.rates-stats{list-style:none;margin:18px 0 24px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rates-stats li{background:#f8fafb;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;min-width:0}
+.rates-stats span{display:block;font-size:11.5px;color:var(--ink-3);font-weight:700}
+.rates-stats b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums}
+
+.rate-table-wrap{overflow:hidden}
+.rate-table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.rate-table caption{caption-side:top;text-align:left;font-size:12px;color:var(--ink-3);padding-bottom:10px;line-height:1.5}
+.rate-table thead th{
+  font-size:11.5px;color:var(--ink-3);font-weight:700;text-align:left;
+  padding:0 10px 9px;border-bottom:1px solid var(--line);letter-spacing:0;
+}
+.rate-table thead th:first-child{width:17%}
+.rate-table thead th:nth-child(2),.rate-table thead th:nth-child(3){width:30%}
+.rate-table thead th:last-child{width:23%}
+.rate-table tbody th,.rate-table tbody td{
+  padding:14px 10px;border-bottom:1px solid var(--line-2);vertical-align:top;text-align:left;font-weight:600;color:var(--ink-2);
+}
+.rate-table tbody tr:last-child th,.rate-table tbody tr:last-child td{border-bottom:0}
+.rate-bank{display:block;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.rate-full{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:2px}
+.rate-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rate-val{display:inline-block;font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rate-prod{display:block;font-size:11px;color:var(--ink-3);line-height:1.45;margin-top:3px;font-weight:600}
+.rate-apply{
+  font:inherit;font-size:11.5px;font-weight:800;color:var(--brand);background:#fff;
+  border:1px solid #cfe0ec;border-radius:999px;padding:3px 9px;cursor:pointer;white-space:nowrap;
+  transition:background .14s,color .14s,border-color .14s;
+}
+.rate-apply:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.rate-apply:active{transform:translateY(1px)}
+.rate-link{font-size:12px;font-weight:700;color:var(--brand);text-decoration:none;border-bottom:1px solid #cfe0ec;line-height:1.5}
+.rate-link:hover{color:var(--brand-2);border-bottom-color:var(--brand-2)}
+.rate-loading{color:var(--ink-3);font-size:13px;font-weight:600}
+
+.policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.policy-card{border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;background:#fbfcfd;min-width:0}
+.policy-head{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.policy-head h3{font-size:16.5px;letter-spacing:-.03em}
+.policy-org{font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.policy-rate{font-size:25px;font-weight:800;letter-spacing:-.045em;margin-top:12px;line-height:1.15;font-variant-numeric:tabular-nums}
+.policy-type{
+  font-size:11px;font-weight:700;color:var(--ink-2);background:#eef1f4;border-radius:999px;
+  padding:3px 8px;margin-left:8px;vertical-align:middle;letter-spacing:0;white-space:nowrap;
+}
+.policy-rate-label{font-size:12.5px;color:var(--ink-2);margin-top:4px;line-height:1.5}
+.policy-meta{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.policy-meta li{font-size:12.5px;color:var(--ink-2);line-height:1.55;padding-left:36px;position:relative}
+.policy-meta b{position:absolute;left:0;top:1px;font-size:11px;color:var(--ink-3);font-weight:800;letter-spacing:0}
+.policy-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.policy-link{font-size:12px;font-weight:700;color:var(--brand);text-decoration:none;border-bottom:1px solid #cfe0ec}
+.policy-link:hover{color:var(--brand-2);border-bottom-color:var(--brand-2)}
+.policy-asof{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-3);line-height:1.5}
+
+.rates-notes{
+  list-style:none;margin:22px 0 0;padding:16px 18px;background:#f8fafb;
+  border:1px solid var(--line-2);border-radius:14px;display:grid;gap:8px;
+}
+.rates-notes li{font-size:12px;color:var(--ink-3);line-height:1.6;padding-left:12px;position:relative}
+.rates-notes li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:800}
+
+.loan-inputs.is-applied{border-color:var(--brand);box-shadow:0 0 0 4px rgba(22,75,116,.1)}
+#rate-apply-note{color:var(--ink-3)}
+#rate-apply-note.is-fresh{color:var(--good);font-weight:700}
+
+@media (max-width:900px){
+  .policy-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .rates-stats{grid-template-columns:1fr;gap:8px;margin:14px 0 18px}
+  .rates-stats li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px}
+  .rates-stats b{margin-top:0;font-size:15.5px}
+  .rate-table{display:block}
+  .rate-table caption{display:block;caption-side:top;width:100%;font-size:11.5px}
+  .rate-table thead{display:none}
+  .rate-table tbody{display:block}
+  .rate-table tbody tr{
+    display:block;border:1px solid var(--line);border-radius:14px;
+    padding:12px 14px;margin-bottom:10px;background:#fff;
+  }
+  .rate-table tbody tr:last-child{margin-bottom:0}
+  .rate-table tbody th,.rate-table tbody td{display:block;border:0;padding:4px 0}
+  .rate-table tbody th{
+    display:flex;align-items:baseline;gap:8px;padding-bottom:8px;margin-bottom:6px;
+    border-bottom:1px dashed var(--line-2);
+  }
+  .rate-table tbody th .rate-full{margin-top:0}
+  .rate-table tbody td{display:grid;grid-template-columns:72px 1fr;gap:2px 8px;align-items:center}
+  .rate-table tbody td::before{
+    content:attr(data-label);grid-column:1;font-size:11px;font-weight:700;color:var(--ink-3);
+    line-height:1.4;
+  }
+  .rate-val{grid-column:2}
+  .rate-line{grid-column:2;justify-content:space-between}
+  .rate-prod{grid-column:2}
+  .rate-link{grid-column:2;justify-self:start}
+  .policy-card{padding:18px}
+  .policy-rate{font-size:23px}
+  .policy-actions{gap:10px}
+  .policy-actions .btn{width:100%;justify-content:center}
 }

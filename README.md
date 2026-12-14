@@ -11,12 +11,14 @@
 | `index.html` | 페이지 본문 + SEO 메타 + JSON-LD(WebApplication·FAQPage) |
 | `style.css` | 전체 디자인(반응형, 다크 아님, 인쇄 스타일 포함) |
 | `app.js` | 계산 엔진(순수 함수) + UI 바인딩. `window.__DIAG`로 테스트 노출 |
+| `data/rates.json` | 금융권 주담대 금리 시세 데이터(기준일·출처·은행 5곳·정책모기지 2종). 매일 이 파일만 갱신하면 화면에 반영 |
 | `og-image.png` | 1200×630 OpenGraph 이미지 (`tools/make_og.py`로 재생성) |
 | `robots.txt`, `sitemap.xml` | 검색엔진 수집용 |
 | `ads.txt` | AdSense 승인 계정 확인용 |
 | `_headers` | Cloudflare Pages 보안·캐시 헤더 |
 | `tests/test_calc.py` | 계산 로직 검증 56건 (quickjs) |
-| `tests/test_ui.py` | 실제 브라우저 조작 검증 19건 + 스크린샷 (Playwright) |
+| `tests/test_rates.py` | 금리 데이터(`data/rates.json`) 구조 + app.js 폴백 일치 검증 26건 |
+| `tests/test_ui.py` | 실제 브라우저 조작 검증 35건 + 스크린샷 (Playwright) |
 | `tools/make_og.py` | OG 이미지 생성 스크립트 |
 
 ## 로컬에서 보기
@@ -33,10 +35,24 @@ python3 -m http.server 8080
 
 ```bash
 python3 tests/test_calc.py     # 계산 엔진 (별표 1·2, 지방세법, DSR 공식 예시 대조)
+python3 tests/test_rates.py    # 금리 데이터 구조 + app.js 폴백 일치
 python3 tests/test_ui.py       # 브라우저에서 입력→결과 반영, 저장, 반응형 확인
 ```
 
 `test_ui.py`는 Playwright와 Chromium이 필요합니다.
+
+## 금리 시세 갱신 (매일/주 1회)
+
+`data/rates.json` 하나만 고치면 됩니다. 페이지가 열릴 때 `data/rates.json?v=<버전>`을 불러와 표를 다시 그립니다.
+
+1. **출처 확인** — 금감원 금융상품통합비교공시(`finlife.fss.or.kr`) 은행별 주담대 공시, 은행연합회(`portal.kfb.or.kr`) 전월 취급 평균, 한국주택금융공사(`bank.hf.go.kr`) 보금자리론 금리, 주택도시기금(`nhuf.molit.go.kr`) 디딤돌 금리.
+2. `updatedAt`, `sourceSummary`, `banks[].fixedRange`·`variableRange`, `policyRates[].rateRange`, `marketRange`를 실제 값으로 바꿉니다. **없는 숫자를 만들지 않습니다.**
+3. `app.js`의 `RATES_FALLBACK`(같은 파일을 못 불러올 때 쓰는 기본값)과 `RATES_VERSION`을 같이 고칩니다. `python3 tests/test_rates.py`가 둘이 어긋나면 실패시킵니다.
+4. `git add -A && git commit -m "rates: 2026-12-15 공시 반영" && git push` → Cloudflare Pages 자동 배포.
+
+## 변경 이력
+
+- 2026-12-14: `04 금리 시세 & 대출 바로가기` 섹션 추가(`data/rates.json` 기반). 은행 5곳 공시 금리 표 + 정책모기지 2종 카드, ‘이 금리로 계산기 적용’ 버튼으로 대출 계산기 금리 슬라이더 연동. FAQ 1건, 광고 슬롯 3곳 유지.
 
 ## 배포 현황 (2026-12-14 기준, 운영 중)
 

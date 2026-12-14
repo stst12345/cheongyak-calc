@@ -90,6 +90,11 @@
           "@type": "Question",
           "name": "2026년에 청약·세금·대출 제도가 바뀐 게 있나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "2026년 11월 24일 개정된 「주택공급에 관한 규칙」 별표 1은 부양가족을 같은 등본에 있으면서 같이 거주하는 세대원으로 명시했습니다. 2026년 10월 1일부터는 종전·신규 주택이 모두 조정대상지역인 일시적 2주택의 처분 기한이 2년으로 줄었고, 수도권·규제지역 주택구입 목적 주택담보대출은 LTV 40%, 금액 한도 6억·4억·2억, 스트레스 금리 3.0%p가 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "주택담보대출 금리는 어디서 확인하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이 페이지 04번 표는 금융감독원 금융상품통합비교공시(finlife.fss.or.kr)의 은행별 최저~최고 금리를 옮긴 것입니다. 내가 실제로 받는 금리는 신용점수·담보·소득·우대 조건에 따라 달라지므로 은행 앱의 개인별 금리 조회나 상담으로 확정하세요. 전월 신규 취급 평균 금리는 은행연합회 소비자포털(portal.kfb.or.kr)에서 볼 수 있습니다." }
         }
       ]
     }
@@ -112,6 +117,7 @@
       <a href="#score">청약가점</a>
       <a href="#deposit">예치금</a>
       <a href="#tax">취득세·대출</a>
+      <a href="#rates">금리 시세</a>
       <a href="#checklist">준비 체크리스트</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -451,6 +457,7 @@
                 <input type="range" id="rate" min="2" max="8" step="0.05" value="4.9">
                 <output id="rate-out" for="rate">4.90%</output>
               </div>
+              <p class="hint" id="rate-apply-note" role="status" aria-live="polite">아래 금리 시세 표에서 ‘적용’을 누르면 이 값이 바뀝니다.</p>
             </div>
             <div class="field">
               <label for="term">만기</label>
@@ -519,6 +526,54 @@
     </div>
   </section>
 
+  <!-- 04 금리 시세 -->
+  <section id="rates" class="tool alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2>🏦 오늘의 금융권 주담대 금리 시세 &amp; 대출 바로가기</h2>
+          <p>시중은행 5곳의 5년 고정·변동 금리와 정책모기지 2종을 한 표에 모았습니다. 마음에 드는 금리는 버튼 한 번으로 위 대출 계산기에 넣어 바로 계산해 보세요.</p>
+        </div>
+      </div>
+
+      <div class="rates-board">
+        <div class="rates-head">
+          <p class="rates-badge"><span class="dot" aria-hidden="true"></span>기준일: <b id="rates-updated">2026-12-14</b> · 금융권 공시 참고</p>
+          <p class="rates-src" id="rates-source">금융감독원 금융상품통합비교공시 2026년 11월 공시</p>
+        </div>
+
+        <ul class="rates-stats" id="rates-stats">
+          <li><span>5년 고정·주기형</span><b id="stat-fixed">4.37~6.36%</b></li>
+          <li><span>6개월 변동</span><b id="stat-variable">4.51~6.65%</b></li>
+          <li><span>정책모기지 최저</span><b id="stat-policy">2.85%</b></li>
+        </ul>
+
+        <div class="rate-table-wrap">
+          <table class="rate-table" id="rate-table">
+            <caption id="rate-caption">시중은행 5곳 주택담보대출 금리 (아파트 담보·분할상환 공시 최저~최고)</caption>
+            <thead>
+              <tr>
+                <th scope="col">은행</th>
+                <th scope="col">5년 고정·주기형</th>
+                <th scope="col">6개월 변동</th>
+                <th scope="col">공식 상품</th>
+              </tr>
+            </thead>
+            <tbody id="rate-bank-body">
+              <tr><td colspan="4" class="rate-loading">금리 표를 불러오는 중…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="policy-grid" id="policy-grid"></div>
+
+        <ul class="rates-notes" id="rates-notes"></ul>
+        <noscript><p class="fine">금리 표와 은행 바로가기를 보려면 브라우저의 자바스크립트를 켜 주세요. 금리는 각 은행 홈페이지에서도 확인할 수 있습니다.</p></noscript>
+      </div>
+    </div>
+  </section>
+
   <div class="wrap">
     <aside class="ad-wrap" aria-label="광고">
       <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
@@ -531,7 +586,7 @@
   <section id="changes" class="section">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">04</span>
+        <span class="sec-num">05</span>
         <div>
           <h2>2026년에 달라진 것부터 확인하세요</h2>
           <p>계산기에 반영된 최신 기준입니다. 이 세 가지를 모르면 점수도 대출도 실제와 달라집니다.</p>
@@ -564,7 +619,7 @@
   <section id="checklist" class="section alt">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">05</span>
+        <span class="sec-num">06</span>
         <div>
           <h2>청약 전 준비 체크리스트</h2>
           <p>체크한 항목은 이 브라우저에만 저장됩니다. 서버로 보내지 않습니다.</p>
@@ -588,7 +643,7 @@
   <section id="faq" class="section">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">06</span>
+        <span class="sec-num">07</span>
         <div>
           <h2>자주 묻는 질문</h2>
           <p>계산하다 막히는 부분만 모았습니다.</p>
@@ -626,6 +681,10 @@
         <details class="faq-item">
           <summary>2026년에 청약·세금·대출 제도가 바뀐 게 있나요?<span class="faq-icon" aria-hidden="true"></span></summary>
           <div class="faq-body"><p>2026년 11월 24일 개정된 「주택공급에 관한 규칙」 별표 1은 부양가족을 같은 등본에 있으면서 같이 거주하는 세대원으로 명시했습니다. 2026년 10월 1일부터는 종전·신규 주택이 모두 조정대상지역인 일시적 2주택의 처분 기한이 2년으로 줄었고, 수도권·규제지역 주택구입 목적 주택담보대출은 LTV 40%, 금액 한도 6억·4억·2억, 스트레스 금리 3.0%p가 적용됩니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>주택담보대출 금리는 어디서 확인하나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>위 <strong>04번 금리 시세 표</strong>는 금융감독원 금융상품통합비교공시(<code>finlife.fss.or.kr</code>)의 은행별 최저~최고 금리를 옮긴 것입니다. 내가 실제로 받는 금리는 신용점수·담보·소득·우대 조건에 따라 달라지므로, 은행 앱의 개인별 금리 조회나 상담으로 확정하세요. 전월 신규 취급 평균 금리는 은행연합회 소비자포털(<code>portal.kfb.or.kr</code>)에서 볼 수 있습니다.</p></div>
         </details>
       </div>
     </div>

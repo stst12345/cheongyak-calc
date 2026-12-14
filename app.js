@@ -562,6 +562,178 @@
       `· 필요 자기자본 약 ${wonToKorean(cash)}`;
   }
 
+  /* ------------------------------------------------------------------ */
+  /* 5. 금융권 금리 시세 (data/rates.json → 실패 시 아래 기본값)         */
+  /* ------------------------------------------------------------------ */
+  const RATES_VERSION = '20261214';
+
+  // data/rates.json 을 못 불러와도 화면이 비지 않도록 같은 값으로 대체합니다.
+  const RATES_FALLBACK = {
+    updatedAt: '2026-12-14',
+    sourceSummary: '금융감독원 금융상품통합비교공시(finlife.fss.or.kr) 2026년 11월 공시 · 아파트 담보·분할상환 기준 최저~최고 금리.',
+    marketRange: {
+      asOf: '2026-12-10',
+      fixedLabel: '5년 고정·주기형',
+      fixedRange: [4.37, 6.36],
+      variableLabel: '6개월 변동',
+      variableRange: [4.51, 6.65],
+      source: '뉴시스 2026-12-10 보도(5대 은행 공시 금리)',
+    },
+    banks: [
+      { id: 'kb', name: 'KB국민은행', short: 'KB국민', fixedRange: [4.79, 5.29], fixedProduct: 'KB스타 아파트담보대출 혼합금리', variableRange: [5.24, 6.14], variableProduct: 'KB주택담보대출변동(일반자금)', url: 'https://obank.kbstar.com/quics?page=C016530', urlLabel: 'KB국민은행 대출 안내' },
+      { id: 'shinhan', name: '신한은행', short: '신한', fixedRange: [4.48, 5.88], fixedProduct: '신한주택대출(아파트) 고정금리', variableRange: [4.45, 5.85], variableProduct: '신한주택대출(아파트) 변동금리', url: 'https://www.shinhan.com/hpe/index.jsp', urlLabel: '신한은행 홈페이지' },
+      { id: 'hana', name: '하나은행', short: '하나', fixedRange: [4.8, 6.0], fixedProduct: '하나원큐아파트론2 고정금리', variableRange: [4.77, 5.97], variableProduct: '하나원큐아파트론2 변동금리', url: 'https://www.kebhana.com/', urlLabel: '하나은행 홈페이지' },
+      { id: 'woori', name: '우리은행', short: '우리', fixedRange: [4.96, 6.16], fixedProduct: '우리아파트론 고정금리', variableRange: [4.32, 5.52], variableProduct: '우리아파트론 변동금리', url: 'https://spot.wooribank.com/pot/Dream?withyou=CQPNC0013', urlLabel: '우리은행 주택담보대출 안내' },
+      { id: 'nh', name: 'NH농협은행', short: 'NH농협', fixedRange: [4.56, 6.36], fixedProduct: 'NH주택담보대출 고정금리', variableRange: [4.48, 6.48], variableProduct: 'NH주택담보대출 변동금리', url: 'https://banking.nonghyup.com/nhbank.html', urlLabel: 'NH농협은행 인터넷뱅킹' },
+    ],
+    policyRates: [
+      { id: 'didimdol', name: '내집마련 디딤돌대출', org: '주택도시기금', rateRange: [2.85, 4.15], rateLabel: '부부합산 소득·만기별 연 2.85~4.15%', applyRate: 3.8, applyLabel: '30년·소득 4천~7천만원 구간 3.80%', fixed: false, summary: '무주택 세대주 · 부부합산 연소득 6천만원 이하(생애최초 7천만원·신혼 8.5천만원) · 5억원 이하 85㎡ 이하 주택', limitLabel: '최대 2억원 (생애최초 2.4억·신혼 3.2억)', note: '지방 소재 주택은 0.2%p 차감, 순수 고정금리는 0.3%p 가산, 우대금리 최대 0.5%p', asOf: '2026년 11월 기준(12월 동결)', url: 'https://nhuf.molit.go.kr/', urlLabel: '주택도시기금 포털' },
+      { id: 'bogeumjari', name: '보금자리론', org: '한국주택금융공사', rateRange: [5.0, 5.4], rateLabel: '만기 10~50년 연 5.00~5.40% (아낌e 5.00~5.30%)', applyRate: 5.2, applyLabel: '아낌e 30년 5.20%', fixed: true, summary: '부부 기준 무주택 또는 1주택(3년 내 처분) · 6억원 이하 주택 · 연소득 7천만원 이하', limitLabel: '최대 3.6억원 (생애최초 4.2억·다자녀 4억)', note: '실행일부터 만기까지 고정금리, 우대금리 최대 1.0%p(적용 시 최저 4.00%), 규제지역 +0.2%p', asOf: '2026-11-09 공시(12월 동일)', url: 'https://bank.hf.go.kr/IBMN01M002', urlLabel: '한국주택금융공사 보금자리론' },
+    ],
+    notes: [
+      '표시 금리는 은행이 공시한 최저~최고 범위입니다. 실제 내 금리는 신용점수·담보·소득·우대 조건에 따라 이 범위 안에서 정해집니다.',
+      '2026년 12월 현재 5년 고정(주기·혼합형) 금리가 6개월 변동보다 낮은 구간이 많습니다. 단기 금리(코픽스·은행채 6개월)가 오르고 장기 금리(은행채 5년)는 내린 영향입니다.',
+      '금리는 수시로 바뀝니다. 실행 전에 은행 앱의 개인별 금리 조회나 상담으로 확인하세요.',
+    ],
+  };
+
+  const fmtRate = (n) => Number(n).toFixed(2);
+  const fmtRange = (r) => `${fmtRate(r[0])}~${fmtRate(r[1])}%`;
+  /** 범위의 중간값 (소수 둘째자리) */
+  const rateMid = (r) => Math.round(((Number(r[0]) + Number(r[1])) / 2) * 100) / 100;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+    );
+  }
+
+  function loadRates() {
+    const url = `data/rates.json?v=${RATES_VERSION}`;
+    if (typeof fetch !== 'function') return Promise.resolve(RATES_FALLBACK);
+    return fetch(url, { cache: 'no-cache' })
+      .then((res) => {
+        if (!res.ok) throw new Error(`rates.json ${res.status}`);
+        return res.json();
+      })
+      .then((data) => (data && Array.isArray(data.banks) && data.banks.length ? data : RATES_FALLBACK))
+      .catch(() => RATES_FALLBACK);
+  }
+
+  function renderRates(data) {
+    state.rates = data;
+    const upd = $('rates-updated');
+    if (upd) upd.textContent = data.updatedAt || '-';
+    const src = $('rates-source');
+    if (src) src.textContent = data.sourceSummary || '';
+
+    const mr = data.marketRange || {};
+    if ($('stat-fixed') && mr.fixedRange) $('stat-fixed').textContent = fmtRange(mr.fixedRange);
+    if ($('stat-variable') && mr.variableRange) $('stat-variable').textContent = fmtRange(mr.variableRange);
+    if ($('stat-policy') && data.policyRates && data.policyRates.length) {
+      const minPolicy = Math.min.apply(null, data.policyRates.map((p) => Number(p.rateRange[0])));
+      $('stat-policy').textContent = `${fmtRate(minPolicy)}%`;
+    }
+    if (mr.asOf && $('stat-fixed')) {
+      const li = $('stat-fixed').parentNode;
+      if (li) li.title = `${mr.asOf} 기준 · ${mr.source || ''}`;
+    }
+
+    const body = $('rate-bank-body');
+    if (body) {
+      body.innerHTML = (data.banks || [])
+        .map((b) => {
+          const bank = esc(b.short || b.name);
+          return `
+          <tr>
+            <th scope="row" data-label="은행"><span class="rate-bank">${bank}</span><span class="rate-full">${esc(b.name)}</span></th>
+            <td data-label="5년 고정·주기형">
+              <span class="rate-line"><span class="rate-val">${fmtRange(b.fixedRange)}</span><button type="button" class="rate-apply" data-rate="${rateMid(b.fixedRange)}" data-kind="5년 고정" data-bank="${bank}">적용</button></span>
+              <small class="rate-prod">${esc(b.fixedProduct)}</small>
+            </td>
+            <td data-label="6개월 변동">
+              <span class="rate-line"><span class="rate-val">${fmtRange(b.variableRange)}</span><button type="button" class="rate-apply" data-rate="${rateMid(b.variableRange)}" data-kind="6개월 변동" data-bank="${bank}">적용</button></span>
+              <small class="rate-prod">${esc(b.variableProduct)}</small>
+            </td>
+            <td data-label="공식 상품"><a class="rate-link" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">공식 상품 보기 ↗</a></td>
+          </tr>`;
+        })
+        .join('');
+    }
+
+    const grid = $('policy-grid');
+    if (grid) {
+      grid.innerHTML = (data.policyRates || [])
+        .map((p) => {
+          const typeLabel = p.fixed ? '만기까지 고정' : '소득·만기별 차등';
+          return `
+          <article class="policy-card">
+            <div class="policy-head">
+              <h3>${esc(p.name)}</h3>
+              <span class="policy-org">${esc(p.org)}</span>
+            </div>
+            <p class="policy-rate">연 ${fmtRange(p.rateRange)}<span class="policy-type">${typeLabel}</span></p>
+            <p class="policy-rate-label">${esc(p.rateLabel)}</p>
+            <ul class="policy-meta">
+              <li><b>대상</b>${esc(p.summary)}</li>
+              <li><b>한도</b>${esc(p.limitLabel)}</li>
+              <li><b>참고</b>${esc(p.note)}</li>
+            </ul>
+            <div class="policy-actions">
+              <button type="button" class="btn btn-primary btn-sm rate-apply" data-rate="${p.applyRate}" data-kind="${esc(p.name)}" data-bank="">이 금리로 계산기 적용</button>
+              <a class="policy-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel)} ↗</a>
+            </div>
+            <p class="policy-asof">기준 ${esc(p.asOf)} · 적용 버튼은 ${esc(p.applyLabel)}</p>
+          </article>`;
+        })
+        .join('');
+    }
+
+    const notes = $('rates-notes');
+    if (notes) {
+      const list = (data.notes || []).slice();
+      if (mr.asOf) list.unshift(`${mr.asOf} 기준 5대 은행 신규 취급 금리는 5년 고정 ${fmtRange(mr.fixedRange)}, 6개월 변동 ${fmtRange(mr.variableRange)}였습니다(${mr.source}).`);
+      notes.innerHTML = list.map((n) => `<li>${esc(n)}</li>`).join('');
+    }
+  }
+
+  function applyRateToCalc(rate, kind, bank) {
+    const el = $('rate');
+    if (!el || !isFinite(rate)) return;
+    const step = Number(el.step) || 0.05;
+    const snapped = Math.round(Math.round(clamp(rate, Number(el.min), Number(el.max)) / step) * step * 100) / 100;
+    el.value = String(snapped);
+    const applied = Number(el.value) || snapped;
+    const out = $('rate-out');
+    if (out) out.textContent = `${applied.toFixed(2)}%`;
+    updateTax();
+
+    const note = $('rate-apply-note');
+    if (note) {
+      note.textContent = `${bank ? bank + ' ' : ''}${kind} 금리 ${applied.toFixed(2)}%를 계산기에 넣었습니다.`;
+      note.classList.add('is-fresh');
+      window.setTimeout(() => note.classList.remove('is-fresh'), 3000);
+    }
+
+    const box = document.querySelector('#tax .loan-inputs');
+    if (box) {
+      box.open = true;
+      box.classList.add('is-applied');
+      window.setTimeout(() => box.classList.remove('is-applied'), 2400);
+    }
+    const target = $('tax');
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function initRates() {
+    loadRates().then(renderRates);
+    document.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('.rate-apply') : null;
+      if (!btn) return;
+      applyRateToCalc(Number(btn.dataset.rate), btn.dataset.kind || '금리', btn.dataset.bank || '');
+    });
+  }
+
   /* --- 공통 --- */
   function copyText(text, noteEl) {
     const done = () => {
@@ -720,6 +892,7 @@
     $('tax-copy').addEventListener('click', () => copyText(state.taxText || '', $('tax-copy-note')));
 
     initChecklist();
+    initRates();
     updateScore();
     updateDeposit();
     updateTax();
@@ -730,6 +903,7 @@
     parseDate, fullYears, fullMonths, homelessScore, dependentScore, accountScore,
     calcScore, scoreBand, depositTier, calcDeposit, generalRatePct, calcTax,
     ltvRatio, amountCap, pmt, calcLoan, DEPOSITS, STRESS,
+    loadRates, renderRates, rateMid, fmtRange, applyRateToCalc, RATES_FALLBACK,
   };
 
   if (document.readyState === 'loading') {
