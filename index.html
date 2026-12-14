@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2b45">
+<title>청약가점 계산기·청약예치금·취득세·대출한도 | 내집마련 진단기 2026</title>
+<meta name="description" content="2026년 기준 「주택공급에 관한 규칙」 별표 1·별표 2로 청약 가점(84점)과 지역·면적별 청약 예치금을 바로 계산합니다. 취득세(지방교육세·농특세)와 LTV·DSR 주택담보대출 한도까지 한 페이지에서. 회원가입·로그인 없이 무료.">
+<meta name="keywords" content="청약가점 계산기, 청약 예치금, 청약통장, 취득세 계산기, 취득세율, DSR 계산기, 주택담보대출 한도, LTV, 내집마련">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://cheongyak.1yeol.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="내집마련 진단기">
+<meta property="og:title" content="내 청약가점, 지금 몇 점일까요? — 청약가점·예치금·취득세·대출 한도 한 번에">
+<meta property="og:description" content="무주택기간·부양가족·통장 가입기간으로 84점 만점 가점을 계산하고, 예치금·취득세·DSR 대출 한도까지 3분 안에 확인하세요.">
+<meta property="og:url" content="https://cheongyak.1yeol.com/">
+<meta property="og:image" content="https://cheongyak.1yeol.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="청약가점 계산기 · 청약예치금 · 취득세·대출 한도 (2026)">
+<meta name="twitter:description" content="84점 만점 청약가점부터 취득세, DSR 대출 한도까지 한 페이지에서 무료로 확인하세요.">
+<meta name="twitter:image" content="https://cheongyak.1yeol.com/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2b45'/%3E%3Cpath d='M16 31 32 17l16 14v17a3 3 0 0 1-3 3H19a3 3 0 0 1-3-3z' fill='none' stroke='%23f4c15d' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3132562341790872" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://cheongyak.1yeol.com/#app",
+      "name": "내집마련 진단기 — 청약가점·예치금·취득세·대출 한도 계산기",
+      "url": "https://cheongyak.1yeol.com/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "description": "「주택공급에 관한 규칙」 별표 1·별표 2 기준 청약 가점(84점)과 지역·면적별 청약 예치금, 지방세법 기준 취득세, LTV·DSR 주택담보대출 한도를 계산하는 무료 웹 계산기입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "민영주택 일반공급 청약 가점 계산 (무주택기간 32점 + 부양가족 35점 + 통장 가입기간 17점)",
+        "지역·전용면적별 청약 예치금 판정",
+        "취득세·지방교육세·농어촌특별세 계산",
+        "LTV·금액한도·DSR 스트레스 심사를 반영한 주택담보대출 한도 계산"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cheongyak.1yeol.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "청약 가점은 만 30세가 안 됐는데 계산할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "만 30세 미만이면서 혼인한 적이 없으면 무주택기간이 아직 기산되지 않아 0점입니다. 다만 부양가족 점수와 청약통장 가입기간 점수는 그대로 계산되므로 총점은 나옵니다. 만 30세가 되기 전에 혼인했다면 혼인신고일부터 무주택기간을 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "청약 예치금은 어느 지역 기준으로 정하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "「주택공급에 관한 규칙」 별표 2의 '지역'은 입주자모집공고일 현재 신청자의 주민등록표상 거주지역입니다. 분양하는 단지가 있는 곳이 아니라 내가 사는 지역으로 예치금이 정해집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "취득세는 6억원 초과 9억원 이하일 때 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "취득가액(억원) × 2/3 − 3 으로 세율을 구합니다. 7억원이면 1.6667%, 8억원이면 2.3333%가 적용됩니다. 여기에 지방교육세(취득세율의 10%)가 붙고, 전용 85㎡를 넘으면 농어촌특별세 0.2%가 더해집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "주택담보대출 한도는 LTV와 DSR 중 무엇으로 정해지나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "둘 중 하나가 아니라 LTV 한도, 수도권·규제지역의 금액 한도(6억·4억·2억), DSR 한도 세 가지를 모두 계산해 가장 작은 금액이 대출 가능액이 됩니다. DSR은 실제 금리에 스트레스 금리(수도권·규제지역 3.0%p)를 더해 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "배우자의 청약통장 가입기간도 점수에 들어가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 배우자가 주택청약종합저축에 가입해 있으면 배우자 가입기간의 50%에 해당하는 기간으로 산정한 점수를 최대 3점까지 합산할 수 있습니다. 본인 점수와 합쳐 17점을 넘으면 17점으로 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산 결과로 실제 당첨 가능성을 알 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 서비스는 법령 기준표로 점수와 금액을 계산하는 참고 도구입니다. 당첨 커트라인은 단지·공고·공급유형마다 크게 달라지므로, 실제 판단은 청약홈 자격확인과 입주자모집공고문으로 하셔야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보가 서버로 전송되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 계산은 브라우저 안에서만 이루어지며 입력값은 어디에도 전송·저장되지 않습니다. 새로고침하면 사라지고, 체크리스트 상태만 이 브라우저에 저장됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년에 청약·세금·대출 제도가 바뀐 게 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 11월 24일 개정된 「주택공급에 관한 규칙」 별표 1은 부양가족을 같은 등본에 있으면서 같이 거주하는 세대원으로 명시했습니다. 2026년 10월 1일부터는 종전·신규 주택이 모두 조정대상지역인 일시적 2주택의 처분 기한이 2년으로 줄었고, 수도권·규제지역 주택구입 목적 주택담보대출은 LTV 40%, 금액 한도 6억·4억·2억, 스트레스 금리 3.0%p가 적용됩니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="내집마련 진단기 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>
+      </span>
+      <span class="brand-text">내집마련 진단기</span>
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="#score">청약가점</a>
+      <a href="#deposit">예치금</a>
+      <a href="#tax">취득세·대출</a>
+      <a href="#checklist">준비 체크리스트</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="head-badge" title="법령 기준일">2026.12 기준</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow">청약 · 세금 · 대출, 따로 찾지 마세요</p>
+        <h1>내 청약가점,<br><span class="hl"><em>지금 몇 점</em>일까요?</span></h1>
+        <p class="hero-lead">
+          무주택기간·부양가족·통장 가입기간으로 <strong>84점 만점 가점</strong>을 계산하고,
+          지역·면적별 <strong>청약 예치금</strong>과 <strong>취득세</strong>,
+          <strong>주택담보대출 한도</strong>까지 한 페이지에서 확인하세요.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#score">내 가점 계산하기</a>
+          <a class="btn btn-ghost" href="#tax">취득세·대출 한도 보기</a>
+        </div>
+        <ul class="hero-facts">
+          <li><span>84점</span>청약가점 만점</li>
+          <li><span>12가지</span>지역×면적 예치금</li>
+          <li><span>0원</span>회원가입·이용료</li>
+        </ul>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="mini-gauge">
+          <svg viewBox="0 0 200 120" role="img">
+            <path d="M16 108a84 84 0 0 1 168 0" class="mg-track"/>
+            <path d="M16 108a84 84 0 0 1 168 0" class="mg-fill"/>
+          </svg>
+          <div class="mini-gauge-num">64<small>점</small></div>
+        </div>
+        <div class="mini-rows">
+          <div class="mini-row"><span>무주택기간</span><b>24</b><i style="--w:75%"></i></div>
+          <div class="mini-row"><span>부양가족</span><b>25</b><i style="--w:71%"></i></div>
+          <div class="mini-row"><span>통장 가입기간</span><b>15</b><i style="--w:88%"></i></div>
+        </div>
+        <p class="mini-note">수도권 인기 단지 <b>당첨권</b> 구간</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="6385309786" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <!-- 01 청약가점 -->
+  <section id="score" class="tool">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <h2>청약 가점 계산기 <span class="h2-sub">84점 만점</span></h2>
+          <p>민영주택 일반공급 가점제 기준입니다. 날짜만 넣으면 무주택기간과 통장 가입기간을 자동으로 세어 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card form-card" id="score-form" autocomplete="off">
+          <div class="field">
+            <label for="birth">생년월일</label>
+            <input type="date" id="birth" value="1987-04-18" min="1940-01-01">
+            <p class="hint">만 30세가 되는 날부터 무주택기간을 셉니다.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="marriage">혼인신고일 <span class="opt">선택</span></label>
+              <input type="date" id="marriage">
+              <p class="hint">30세 이전에 혼인했다면 그날부터 계산합니다.</p>
+            </div>
+            <div class="field">
+              <label for="disposal">주택 처분일 <span class="opt">선택</span></label>
+              <input type="date" id="disposal">
+              <p class="hint">집을 보유한 적이 있다면 판 날부터 다시 셉니다.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="base-date">기준일 (입주자모집공고일)</label>
+            <input type="date" id="base-date" value="2026-12-14">
+            <p class="hint">계산하려는 단지의 공고일을 넣으세요. 모르면 오늘 날짜로 두세요.</p>
+          </div>
+
+          <label class="check check-inline" id="no-house-wrap">
+            <input type="checkbox" id="no-house" checked>
+            <span>현재 세대 전원이 무주택입니다 (본인·배우자·같은 등본 가족)</span>
+          </label>
+
+          <div class="field">
+            <label for="dependents">부양가족 수 <span class="opt">본인 제외</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="-1" aria-label="부양가족 수 줄이기">−</button>
+              <input type="number" id="dependents" value="3" min="0" max="6" inputmode="numeric" aria-describedby="dependents-hint">
+              <button type="button" class="step-btn" data-step="1" aria-label="부양가족 수 늘리기">+</button>
+            </div>
+            <p class="hint" id="dependents-hint">배우자, 같은 등본에 함께 사는 미혼 자녀, 3년 이상 동거한 직계존속. 6명 이상은 35점 만점입니다.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="account">청약통장 가입일</label>
+              <input type="date" id="account" value="2013-09-02">
+              <p class="hint">주택청약종합저축 최초 가입일 기준.</p>
+            </div>
+            <div class="field">
+              <label for="spouse-account">배우자 통장 가입일 <span class="opt">선택</span></label>
+              <input type="date" id="spouse-account">
+              <p class="hint">가입기간의 50%를 최대 3점까지 합산합니다.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="score-copy">결과 복사</button>
+            <button type="reset" class="btn btn-text btn-sm">초기화</button>
+          </div>
+          <p class="copy-note" id="score-copy-note" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="card result-card" aria-live="polite">
+          <div class="result-top">
+            <div class="gauge-wrap">
+              <svg class="gauge" viewBox="0 0 200 120" aria-hidden="true">
+                <path class="gauge-track" d="M18 106a82 82 0 0 1 164 0"/>
+                <path class="gauge-fill" id="gauge-fill" d="M18 106a82 82 0 0 1 164 0"/>
+              </svg>
+              <div class="gauge-num"><span id="score-total">0</span><small>/ 84점</small></div>
+            </div>
+            <p class="gauge-caption" id="score-band">계산 중…</p>
+            <p class="gauge-note" id="score-band-note"></p>
+          </div>
+
+          <ul class="break-list">
+            <li>
+              <div class="break-head"><span>무주택기간 <small id="homeless-years">-</small></span><b><span id="score-homeless">0</span><small>/32</small></b></div>
+              <div class="bar"><i id="bar-homeless"></i></div>
+              <p class="break-note" id="homeless-note"></p>
+            </li>
+            <li>
+              <div class="break-head"><span>부양가족 수</span><b><span id="score-dependents">0</span><small>/35</small></b></div>
+              <div class="bar"><i id="bar-dependents"></i></div>
+              <p class="break-note" id="dependents-note"></p>
+            </li>
+            <li>
+              <div class="break-head"><span>통장 가입기간 <small id="account-years">-</small></span><b><span id="score-account">0</span><small>/17</small></b></div>
+              <div class="bar"><i id="bar-account"></i></div>
+              <p class="break-note" id="account-note"></p>
+            </li>
+          </ul>
+
+          <div class="advice">
+            <h3>지금 할 수 있는 일</h3>
+            <ul id="score-advice"></ul>
+          </div>
+
+          <p class="fine">참고용 계산입니다. 최종 점수는 청약홈 자격확인과 모집공고문으로 확인하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 예치금 -->
+  <section id="deposit" class="tool alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <div>
+          <h2>청약 예치금 판정기 <span class="h2-sub">지역 × 전용면적</span></h2>
+          <p>내 주민등록상 거주지와 청약할 집의 전용면적으로 필요한 예치금이 정해집니다. 잔액이 모자라면 얼마를 더 넣어야 하는지도 바로 나옵니다.</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <form class="card form-card" id="deposit-form" autocomplete="off">
+          <fieldset class="field">
+            <legend>내 거주지역 <span class="opt">주민등록 기준</span></legend>
+            <div class="seg seg-3" role="radiogroup" aria-label="거주지역">
+              <label><input type="radio" name="region" value="seoul_busan" checked><span>서울 · 부산</span></label>
+              <label><input type="radio" name="region" value="metro"><span>기타 광역시</span></label>
+              <label><input type="radio" name="region" value="city"><span>기타 시·군</span></label>
+            </div>
+            <p class="hint">기타 광역시는 인천·대구·광주·대전·울산 5곳입니다. 세종·제주·강원·전북은 기타 시·군에 들어갑니다.</p>
+          </fieldset>
+
+          <div class="field">
+            <label for="area">청약할 집의 전용면적 (㎡)</label>
+            <div class="input-suffix">
+              <input type="number" id="area" value="84" min="1" max="1000" step="0.01" inputmode="decimal">
+              <span>㎡</span>
+            </div>
+            <div class="chips" aria-label="면적 빠른 선택">
+              <button type="button" class="chip" data-area="59">59㎡</button>
+              <button type="button" class="chip is-on" data-area="84">84㎡</button>
+              <button type="button" class="chip" data-area="101">101㎡</button>
+              <button type="button" class="chip" data-area="134">134㎡</button>
+            </div>
+            <p class="hint">85㎡, 102㎡, 135㎡는 각 구간의 상한이라 그 면적까지는 아래 단계로 계산됩니다. (예: 85.0㎡ → 85㎡ 이하)</p>
+          </div>
+
+          <div class="field">
+            <label for="balance">현재 통장 잔액 <span class="opt">선택</span></label>
+            <div class="input-suffix">
+              <input type="number" id="balance" value="850" min="0" step="10" inputmode="numeric">
+              <span>만원</span>
+            </div>
+            <p class="hint">청약 예치금은 통장에 예치된 금액으로 판정합니다.</p>
+          </div>
+        </form>
+
+        <div class="card result-card deposit-result" aria-live="polite">
+          <p class="result-label">필요한 예치금</p>
+          <p class="big-amount"><span id="deposit-amount">3,000</span><small>만원</small></p>
+          <p class="result-sub" id="deposit-sub">서울·부산 · 전용 85㎡ 이하</p>
+
+          <div class="balance-box" id="balance-box">
+            <div class="balance-row">
+              <span>현재 잔액</span><b id="balance-now">850만원</b>
+            </div>
+            <div class="balance-row">
+              <span>더 필요한 금액</span><b class="need" id="balance-need">2,150만원</b>
+            </div>
+            <div class="bar big"><i id="balance-bar" style="--w:0%"></i></div>
+          </div>
+
+          <table class="deposit-table">
+            <caption>「주택공급에 관한 규칙」 별표 2 · 민영주택 청약 예치금 (만원)</caption>
+            <thead>
+              <tr><th scope="col">전용면적</th><th scope="col">서울·부산</th><th scope="col">기타 광역시</th><th scope="col">기타 시·군</th></tr>
+            </thead>
+            <tbody id="deposit-table-body">
+              <tr data-tier="85"><th scope="row">85㎡ 이하</th><td>300</td><td>250</td><td>200</td></tr>
+              <tr data-tier="102"><th scope="row">102㎡ 이하</th><td>600</td><td>400</td><td>300</td></tr>
+              <tr data-tier="135"><th scope="row">135㎡ 이하</th><td>1,000</td><td>700</td><td>400</td></tr>
+              <tr data-tier="all"><th scope="row">모든 면적</th><td>1,500</td><td>1,000</td><td>500</td></tr>
+            </tbody>
+          </table>
+          <p class="fine">민영주택 일반공급 기준입니다. 국민주택(공공주택)과 특별공급은 자격·예치금 규정이 다릅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 취득세·대출 -->
+  <section id="tax" class="tool">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <div>
+          <h2>취득세 + 주담대 한도 시뮬레이터</h2>
+          <p>매수가·주택 수·지역만 정하면 취득세와 대출 한도, 월 상환액, 필요한 현금까지 한 번에 나옵니다.</p>
+        </div>
+      </div>
+
+      <form class="card form-card wide" id="tax-form" autocomplete="off">
+        <div class="tax-grid">
+          <div class="field">
+            <label for="price">매수가</label>
+            <div class="input-suffix">
+              <input type="number" id="price" value="80000" min="1000" step="100" inputmode="numeric">
+              <span>만원</span>
+            </div>
+            <div class="chips" aria-label="매수가 빠른 선택">
+              <button type="button" class="chip" data-price="30000">3억</button>
+              <button type="button" class="chip" data-price="50000">5억</button>
+              <button type="button" class="chip is-on" data-price="80000">8억</button>
+              <button type="button" class="chip" data-price="120000">12억</button>
+            </div>
+            <p class="hint" id="price-korean">8억원</p>
+          </div>
+
+          <div class="field">
+            <label for="region-type">지역 유형</label>
+            <select id="region-type">
+              <option value="regulated" selected>규제지역 (조정대상지역)</option>
+              <option value="capital">수도권 비규제</option>
+              <option value="local">지방 비규제</option>
+            </select>
+            <p class="hint">서울 25개 구는 모두 조정대상지역입니다. 경기도 15곳이 함께 지정되어 있으니 계약 전에 주소로 확인하세요.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>취득 후 주택 수 <span class="opt">이번 집 포함</span></legend>
+            <div class="seg seg-4" role="radiogroup" aria-label="취득 후 주택 수">
+              <label><input type="radio" name="homes" value="1" checked><span>1주택</span></label>
+              <label><input type="radio" name="homes" value="2"><span>2주택</span></label>
+              <label><input type="radio" name="homes" value="3"><span>3주택</span></label>
+              <label><input type="radio" name="homes" value="4"><span>4주택+</span></label>
+            </div>
+            <p class="hint">분양권·입주권·주거용 오피스텔도 주택 수에 포함됩니다.</p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>전용면적</legend>
+            <div class="seg seg-2" role="radiogroup" aria-label="전용면적">
+              <label><input type="radio" name="area85" value="0" checked><span>85㎡ 이하</span></label>
+              <label><input type="radio" name="area85" value="1"><span>85㎡ 초과</span></label>
+            </div>
+            <p class="hint">85㎡를 넘으면 농어촌특별세가 붙습니다.</p>
+          </fieldset>
+        </div>
+
+        <div class="check-row">
+          <label class="check"><input type="checkbox" id="first-home"><span>생애최초 취득 (본인·배우자 모두 무주택)</span></label>
+          <label class="check" id="temp-2-wrap"><input type="checkbox" id="temp-2"><span>일시적 2주택 (기존 집을 기한 안에 처분)</span></label>
+        </div>
+
+        <details class="loan-inputs" open>
+          <summary>대출 조건 입력 <span>소득·금리·만기</span></summary>
+          <div class="loan-grid">
+            <div class="field">
+              <label for="income">부부합산 연소득</label>
+              <div class="input-suffix">
+                <input type="number" id="income" value="7000" min="0" step="100" inputmode="numeric">
+                <span>만원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="existing">기존 대출 연 원리금 <span class="opt">선택</span></label>
+              <div class="input-suffix">
+                <input type="number" id="existing" value="0" min="0" step="10" inputmode="numeric">
+                <span>만원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rate">금리 (연)</label>
+              <div class="range-row">
+                <input type="range" id="rate" min="2" max="8" step="0.05" value="4.9">
+                <output id="rate-out" for="rate">4.90%</output>
+              </div>
+            </div>
+            <div class="field">
+              <label for="term">만기</label>
+              <select id="term">
+                <option value="10">10년</option>
+                <option value="15">15년</option>
+                <option value="20">20년</option>
+                <option value="25">25년</option>
+                <option value="30" selected>30년</option>
+                <option value="40">40년 (지방만)</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="tax-copy">진단 결과 복사</button>
+          <button type="reset" class="btn btn-text btn-sm">초기화</button>
+        </div>
+        <p class="copy-note" id="tax-copy-note" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="result-grid" aria-live="polite">
+        <div class="card result-card">
+          <p class="result-label">취득세 합계</p>
+          <p class="big-amount"><span id="tax-total">-</span><small>원</small></p>
+          <p class="result-sub" id="tax-sub">-</p>
+
+          <ul class="tax-break">
+            <li><span>취득세</span><b id="tax-base">-</b></li>
+            <li><span>지방교육세</span><b id="tax-edu">-</b></li>
+            <li><span>농어촌특별세</span><b id="tax-agri">-</b></li>
+            <li id="tax-first-row" hidden><span>생애최초 감면</span><b id="tax-first" class="minus">-</b></li>
+          </ul>
+          <p class="tax-rate" id="tax-rate-note">-</p>
+        </div>
+
+        <div class="card result-card">
+          <p class="result-label">대출 가능액</p>
+          <p class="big-amount"><span id="loan-amount">-</span><small>만원</small></p>
+          <p class="result-sub" id="loan-sub">-</p>
+
+          <ul class="limit-list">
+            <li>
+              <div class="limit-head"><span>LTV 한도 <small id="ltv-pct">-</small></span><b id="limit-ltv">-</b></div>
+              <div class="bar"><i id="bar-ltv"></i></div>
+            </li>
+            <li>
+              <div class="limit-head"><span>금액 한도</span><b id="limit-cap">-</b></div>
+              <div class="bar"><i id="bar-cap"></i></div>
+            </li>
+            <li>
+              <div class="limit-head"><span>DSR 한도 <small id="dsr-note">-</small></span><b id="limit-dsr">-</b></div>
+              <div class="bar"><i id="bar-dsr"></i></div>
+            </li>
+          </ul>
+
+          <div class="pay-box">
+            <div><span>월 원리금</span><b id="monthly">-</b></div>
+            <div><span>실제 소득 대비 상환 비율</span><b id="real-dsr">-</b></div>
+            <div><span>필요 자기자본</span><b id="cash-needed">-</b></div>
+          </div>
+          <p class="fine" id="loan-warn"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="6385309786" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+  <!-- 2026 변경점 -->
+  <section id="changes" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2>2026년에 달라진 것부터 확인하세요</h2>
+          <p>계산기에 반영된 최신 기준입니다. 이 세 가지를 모르면 점수도 대출도 실제와 달라집니다.</p>
+        </div>
+      </div>
+      <div class="change-grid">
+        <article class="change-card">
+          <span class="change-date">2026.11.24</span>
+          <h3>부양가족은 ‘같이 사는’ 가족만</h3>
+          <p>「주택공급에 관한 규칙」 별표 1 개정으로 부양가족은 같은 등본에 올라 있으면서 <strong>실제로 같이 거주</strong>하는 세대원으로 명시됐습니다. 주소만 옮겨 둔 가족은 세지 않습니다.</p>
+          <p class="change-note">30세 이상 자녀의 동거 요건은 3년으로 늘어나는 조항이 1년 뒤 시행됩니다.</p>
+        </article>
+        <article class="change-card">
+          <span class="change-date">2026.10.01</span>
+          <h3>일시적 2주택 처분 기한 2년</h3>
+          <p>종전 집과 새 집이 모두 조정대상지역이면 종전 주택을 <strong>2년 안에</strong> 팔아야 중과를 피할 수 있습니다. 그 외에는 종전대로 3년입니다.</p>
+          <p class="change-note">2026년 8월 26일 이전에 계약하고 계약금을 낸 경우에는 3년이 적용됩니다.</p>
+        </article>
+        <article class="change-card">
+          <span class="change-date">2025.10.16~</span>
+          <h3>수도권 주담대 6억·40%·3.0%p</h3>
+          <p>수도권·규제지역 주택구입 목적 대출은 LTV 40%(생애최초 70%), 시가 15억 이하 <strong>6억 한도</strong>, 스트레스 금리 3.0%p가 적용됩니다.</p>
+          <p class="change-note">지방 비규제지역은 2026년 12월 31일까지 스트레스 금리를 50%만 반영합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 체크리스트 -->
+  <section id="checklist" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <div>
+          <h2>청약 전 준비 체크리스트</h2>
+          <p>체크한 항목은 이 브라우저에만 저장됩니다. 서버로 보내지 않습니다.</p>
+        </div>
+      </div>
+      <div class="check-grid" id="checklist-body">
+        <label class="check-item"><input type="checkbox" data-key="c1"><span class="check-box" aria-hidden="true"></span><span class="check-text"><b>청약통장 가입·납입 확인</b>가입기간이 2년 이상이고 납입 횟수 요건을 채웠는지 청약홈에서 확인했어요.</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c2"><span class="check-box" aria-hidden="true"></span><span class="check-text"><b>세대 전원 무주택 확인</b>본인·배우자·같은 등본 가족 모두 주택과 분양권이 없어요.</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c3"><span class="check-box" aria-hidden="true"></span><span class="check-text"><b>부양가족 등본 정리</b>부모님을 부양가족으로 올리려면 내가 세대주이고 3년 이상 같은 등본이어야 해요.</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c4"><span class="check-box" aria-hidden="true"></span><span class="check-text"><b>예치금 잔액 맞추기</b>청약할 면적·지역 기준 예치금을 확인하고 부족분을 채웠어요.</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c5"><span class="check-box" aria-hidden="true"></span><span class="check-text"><b>규제지역·조정대상지역 확인</b>매수할 집 주소로 국토교통부 고시와 지자체 안내를 확인했어요.</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c6"><span class="check-box" aria-hidden="true"></span><span class="check-text"><b>취득세·부대비용 현금 확보</b>매수가의 1~4% 수준 취득세와 중개보수·이사비까지 통장에 준비했어요.</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c7"><span class="check-box" aria-hidden="true"></span><span class="check-text"><b>대출 사전 한도 조회</b>은행 앱이나 상담으로 LTV·DSR 기준 실제 가능 금액을 확인했어요.</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c8"><span class="check-box" aria-hidden="true"></span><span class="check-text"><b>특별공급 자격 점검</b>신혼부부·생애최초·다자녀·노부모부양 특별공급이 가점보다 유리한지 비교했어요.</span></label>
+      </div>
+      <div class="check-progress"><span id="check-count">0 / 8</span><div class="bar big"><i id="check-bar" style="--w:0%"></i></div></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <div>
+          <h2>자주 묻는 질문</h2>
+          <p>계산하다 막히는 부분만 모았습니다.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>청약 가점은 만 30세가 안 됐는데 계산할 수 있나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>만 30세 미만이면서 혼인한 적이 없으면 무주택기간이 아직 기산되지 않아 <strong>0점</strong>입니다. 다만 부양가족 점수와 청약통장 가입기간 점수는 그대로 계산되므로 총점은 나옵니다. 만 30세가 되기 전에 혼인했다면 혼인신고일부터 무주택기간을 계산합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>청약 예치금은 어느 지역 기준으로 정하나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>「주택공급에 관한 규칙」 별표 2의 ‘지역’은 <strong>입주자모집공고일 현재 신청자의 주민등록표상 거주지역</strong>입니다. 분양하는 단지가 있는 곳이 아니라 내가 사는 지역으로 예치금이 정해집니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>취득세는 6억 초과 9억 이하일 때 얼마인가요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>취득가액(억원) × 2/3 − 3 으로 세율을 구합니다. 7억원이면 1.6667%, 8억원이면 2.3333%가 적용됩니다. 여기에 지방교육세(취득세율의 10%)가 붙고, 전용 85㎡를 넘으면 농어촌특별세 0.2%가 더해집니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>주택담보대출 한도는 LTV와 DSR 중 무엇으로 정해지나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>둘 중 하나가 아니라 <strong>LTV 한도, 금액 한도(6억·4억·2억), DSR 한도</strong> 세 가지를 모두 계산해 가장 작은 금액이 대출 가능액이 됩니다. DSR은 실제 금리에 스트레스 금리(수도권·규제지역 3.0%p)를 더해 계산합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>배우자의 청약통장 가입기간도 점수에 들어가나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>네. 배우자가 주택청약종합저축에 가입해 있으면 배우자 가입기간의 50%에 해당하는 기간으로 산정한 점수를 <strong>최대 3점</strong>까지 합산할 수 있습니다. 본인 점수와 합쳐 17점을 넘으면 17점으로 계산합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>이 계산 결과로 실제 당첨 가능성을 알 수 있나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>아니요. 이 서비스는 법령 기준표로 점수와 금액을 계산하는 <strong>참고 도구</strong>입니다. 당첨 커트라인은 단지·공고·공급유형마다 크게 달라지므로, 실제 판단은 청약홈 자격확인과 입주자모집공고문으로 하셔야 합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>입력한 정보가 서버로 전송되나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>아니요. 모든 계산은 브라우저 안에서만 이루어지며 입력값은 어디에도 전송·저장되지 않습니다. 새로고침하면 사라지고, 체크리스트 상태만 이 브라우저에 저장됩니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>2026년에 청약·세금·대출 제도가 바뀐 게 있나요?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>2026년 11월 24일 개정된 「주택공급에 관한 규칙」 별표 1은 부양가족을 같은 등본에 있으면서 같이 거주하는 세대원으로 명시했습니다. 2026년 10월 1일부터는 종전·신규 주택이 모두 조정대상지역인 일시적 2주택의 처분 기한이 2년으로 줄었고, 수도권·규제지역 주택구입 목적 주택담보대출은 LTV 40%, 금액 한도 6억·4억·2억, 스트레스 금리 3.0%p가 적용됩니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-wrap" aria-label="광고">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3132562341790872"
+           data-ad-slot="6385309786" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>
+      </span>
+      내집마련 진단기
+    </div>
+    <p class="foot-note">법령 기준표로 계산하는 참고 도구입니다. 실제 세액·대출 한도·당첨 결과는 개인 상황과 금융기관 심사에 따라 달라지며, 이 사이트는 세무·법률·금융 자문이 아닙니다.</p>
+    <ul class="foot-sources">
+      <li>「주택공급에 관한 규칙」 별표 1·2 <span>법령 시행 2026.11.24</span></li>
+      <li>「지방세법」 제11조·제13조의2·제151조, 「농어촌특별세법」 <span>2026.10.1 시행분</span></li>
+      <li>금융위원회 스트레스 DSR 3단계·가계부채 대책 <span>2026.12 기준</span></li>
+    </ul>
+    <p class="foot-copy">© 2026 내집마련 진단기 · 모든 계산은 브라우저에서 처리됩니다.</p>
+    <p class="foot-legal"><a href="privacy.html">개인정보처리방침</a></p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
