@@ -32,6 +32,8 @@ RATES_PATH = ROOT / "data" / "rates.json"
 APP_PATH = ROOT / "app.js"
 
 API_URL = "https://finlife.fss.or.kr/finlifeapi/mortgageLoanProductsSearch.json"
+API_URL_HTTP = "http://finlife.fss.or.kr/finlifeapi/mortgageLoanProductsSearch.json"  # 문서에 적힌 주소, https 가 막힐 때 대체
+USER_AGENT = "Mozilla/5.0 (compatible; cheongyak-calc-rates/1.0)"
 TOP_FIN_GRP_NO = "020000"  # 은행
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
@@ -70,18 +72,22 @@ def _fetch_page(key, page, retries=3):
     query = urllib.parse.urlencode(
         {"auth": key, "topFinGrpNo": TOP_FIN_GRP_NO, "pageNo": str(page)}
     )
-    request = urllib.request.Request(
-        f"{API_URL}?{query}", headers={"User-Agent": "cheongyak-calc-rates/1.0"}
-    )
     last = None
     for attempt in range(1, retries + 1):
-        try:
-            with urllib.request.urlopen(request, timeout=20) as response:
-                return json.loads(response.read().decode("utf-8"))["result"]
-        except Exception as exc:  # noqa: BLE001 - 메시지에 인증키가 섞이지 않게 형태만 남긴다
-            last = type(exc).__name__
-            if attempt < retries:
-                time.sleep(2 * attempt)
+        for base in (API_URL, API_URL_HTTP):
+            request = urllib.request.Request(
+                f"{base}?{query}", headers={"User-Agent": USER_AGENT}
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=25) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                if "result" in payload:
+                    return payload["result"]
+                last = "응답 형식 다름"
+            except Exception as exc:  # noqa: BLE001 - 메시지에 인증키가 섞이지 않게 형태만 남긴다
+                last = type(exc).__name__
+        if attempt < retries:
+            time.sleep(2 * attempt)
     raise UpdateError(f"API 요청이 {retries}번 모두 실패했습니다 ({last})")
 
 
