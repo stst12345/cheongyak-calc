@@ -38,25 +38,39 @@ python3 tests/test_ui.py       # 브라우저에서 입력→결과 반영, 저�
 
 `test_ui.py`는 Playwright와 Chromium이 필요합니다.
 
-## Cloudflare Pages 배포 (아직 하지 않음 — 사용자 승인 후)
+## 배포 현황 (2026-12-14 기준, 운영 중)
 
-1. **대시보드 방식**: Cloudflare Pages → Create project → Direct upload → 이 폴더(`work/cheongyak-calc/`)를 그대로 드래그.
-2. **CLI 방식**:
-   ```bash
-   npx wrangler pages deploy work/cheongyak-calc --project-name cheongyak-calc
-   ```
-3. 배포 후 기본 주소는 `https://cheongyak-calc.pages.dev` 입니다. 다른 도메인을 쓰면 아래 4곳을 바꾸세요.
-   - `index.html`: `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` (4줄)
-   - `index.html` JSON-LD 안의 `@id`·`url` (3곳)
-   - `sitemap.xml`의 `<loc>`
-   - `robots.txt`의 `Sitemap:`
+| 항목 | 값 |
+| --- | --- |
+| 라이브 주소 | `https://cheongyak.1yeol.com/` |
+| Cloudflare Pages 프로젝트 | `cheongyak-calc` (`https://cheongyak-calc.pages.dev`) |
+| GitHub 저장소 | `https://github.com/stst12345/cheongyak-calc` (public, `main`) |
+| 배포 방식 | **Git 연결 · 자동 배포** — `main`에 푸시하면 Cloudflare Pages가 그대로 서빙(빌드 명령 없음, 출력 디렉터리 `/`) |
+| DNS | hosting.kr `1yeol.com` 존에 CNAME `cheongyak` → `cheongyak-calc.pages.dev` (TTL 180) |
+| AdSense | 게시자 `ca-pub-3132562341790872`, 광고 단위 `청약 진단기 반응형 1yeol.com`, **슬롯 `6385309786`** (상단·중단·하단 3곳) |
+| 개인정보처리방침 | `/privacy` (`privacy.html`) |
 
-## 배포 전 반드시 채워야 할 것 (사용자 확인 필요)
+### 배포 절차
 
-- **개인정보처리방침 페이지**: AdSense 승인에 필요합니다. 계산 입력값을 서버로 보내지 않는 구조라 내용은 짧지만, 공개할 **운영자 연락처(이메일)** 가 정해져야 문의 조항을 쓸 수 있어 비워 두었습니다. 연락처가 정해지면 `privacy.html`을 만들어 푸터에 연결하면 됩니다.
-- **사업자·통신판매 정보**: 수익화·광고를 본격적으로 하려면 푸터에 운영자 정보(상호, 대표, 연락처)를 넣는 편이 신뢰도에 유리합니다.
-- **도메인**: 위 4곳의 `cheongyak-calc.pages.dev`를 실제 도메인으로 교체.
-- **AdSense 슬롯 ID**: 광고 단위를 만들고 `data-ad-slot` 값 교체.
+```bash
+cd work/cheongyak-calc
+git add -A && git commit -m "..." && git push   # → Cloudflare Pages 자동 배포
+```
+
+긴급하게 Git 없이 올려야 할 때만(권장하지 않음) 대시보드에서 zip 직접 업로드가 가능합니다.
+`tests/`·`tools/`는 저장소에 포함되어 있고 `robots.txt`에서 수집을 막아 둡니다.
+
+### 도메인을 바꿀 때 손대는 곳
+
+- `index.html`: `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD `@id`·`url` (총 7곳)
+- `privacy.html`: `canonical`, `og:url`
+- `sitemap.xml`의 `<loc>` 2곳, `robots.txt`의 `Sitemap:`
+
+### 남은 선택 사항
+
+- **운영자 연락처(이메일)**: 현재 개인정보처리방침 문의처는 공개 블로그(`1yeol.com`) 링크로만 안내. 전용 이메일을 공개하려면 정해진 주소로 `privacy.html` 10항을 교체.
+- **사업자·통신판매 정보**: 광고 수익화를 본격화하면 푸터에 상호·대표·연락처를 넣는 편이 신뢰도에 유리.
+- **DNS 이전**: `1yeol.com`은 hosting.kr 무료 DNS를 쓰는데 **2027-01-04에 레코드 기능이 종료**됩니다. 그전에 Cloudflare DNS 등으로 이전 필요.
 
 ## AdSense 활성화
 
