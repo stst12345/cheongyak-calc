@@ -17,7 +17,9 @@
 | `ads.txt` | AdSense 승인 계정 확인용 |
 | `_headers` | Cloudflare Pages 보안·캐시 헤더 |
 | `tests/test_calc.py` | 계산 로직 검증 56건 (quickjs) |
-| `tests/test_rates.py` | 금리 데이터(`data/rates.json`) 구조 + app.js 폴백 일치 검증 26건 |
+| `tests/test_rates.py` | 금리 데이터(`data/rates.json`) 구조 + app.js 폴백 일치 검증 |
+| `tests/test_update_rates.py` | 금리 자동 갱신 스크립트(파싱·필터·안전장치) 검증 (네트워크 없이) |
+| `scripts/update_rates.py` | 금감원 오픈API → `data/rates.json`·`app.js` 자동 갱신 (GitHub Actions 가 매일 실행) |
 | `tests/test_ui.py` | 실제 브라우저 조작 검증 35건 + 스크린샷 (Playwright) |
 | `tools/make_og.py` | OG 이미지 생성 스크립트 |
 
@@ -41,14 +43,27 @@ python3 tests/test_ui.py       # 브라우저에서 입력→결과 반영, 저�
 
 `test_ui.py`는 Playwright와 Chromium이 필요합니다.
 
-## 금리 시세 갱신 (매일/주 1회)
+## 금리 시세 갱신 (매일 자동)
 
-`data/rates.json` 하나만 고치면 됩니다. 페이지가 열릴 때 `data/rates.json?v=<버전>`을 불러와 표를 다시 그립니다.
+`.github/workflows/update-rates.yml` 이 매일 08:30 KST(23:30 UTC)에 금융감독원 금융상품한눈에
+오픈API(`finlife.fss.or.kr` 주택담보대출상품, 권역 020000 은행)를 호출해 `data/rates.json` 과
+`app.js`(`RATES_FALLBACK`·`RATES_VERSION`)를 갱신하고, 바뀐 게 있으면 스스로 커밋·푸시합니다.
+푸시하면 Cloudflare Pages 가 자동 배포하므로 사람이 할 일은 없습니다.
 
-1. **출처 확인** — 금감원 금융상품통합비교공시(`finlife.fss.or.kr`) 은행별 주담대 공시, 은행연합회(`portal.kfb.or.kr`) 전월 취급 평균, 한국주택금융공사(`bank.hf.go.kr`) 보금자리론 금리, 주택도시기금(`nhuf.molit.go.kr`) 디딤돌 금리.
-2. `updatedAt`, `sourceSummary`, `banks[].fixedRange`·`variableRange`, `policyRates[].rateRange`, `marketRange`를 실제 값으로 바꿉니다. **없는 숫자를 만들지 않습니다.**
-3. `app.js`의 `RATES_FALLBACK`(같은 파일을 못 불러올 때 쓰는 기본값)과 `RATES_VERSION`을 같이 고칩니다. `python3 tests/test_rates.py`가 둘이 어긋나면 실패시킵니다.
-4. `git add -A && git commit -m "rates: 2026-12-15 공시 반영" && git push` → Cloudflare Pages 자동 배포.
+- 필요한 저장소 시크릿: **`FINLIFE_API_KEY`** (Settings → Secrets and variables → Actions)
+- 수동 실행: Actions 탭 → `주담대 금리 자동 갱신` → Run workflow
+- 시크릿이 없으면 워크플로는 실패하지 않고 "건너뜀" 표시로 끝납니다.
+- 스크립트는 은행별로 **아파트 담보·분할상환** 상품만 골라 고정(F)/변동(C) 금리 최저~최고를 쓰고,
+  직전 값과 2.0%p 넘게 벌어지거나 5곳 중 하나라도 값을 못 찾으면 아무것도 쓰지 않고 멈춥니다(안전장치).
+
+수동으로 고칠 때(API 장애 등):
+
+1. `data/rates.json` 의 `banks[].fixedRange`·`variableRange`, `updatedAt`, `sourceSummary`를 실제 공시값으로 바꿉니다. **없는 숫자를 만들지 않습니다.**
+2. `app.js`의 `RATES_FALLBACK`은 `python3 scripts/update_rates.py`가 `data/rates.json`과 함께 다시 씁니다. 손으로 고쳤다면 `python3 tests/test_rates.py`로 둘이 맞는지 확인하세요(어긋나면 실패).
+3. `git add -A && git commit -m "rates: 2026-12-15 공시 반영" && git push` → Cloudflare Pages 자동 배포.
+
+정책모기지(`policyRates`)·시장 전체 범위(`marketRange`)·안내문은 이 API에 없어 자동 갱신 대상이 아닙니다.
+분기 1회 `bank.hf.go.kr`(보금자리론), `nhuf.molit.go.kr`(디딤돌)에서 확인해 직접 갱신하세요.
 
 `app.js`·`style.css`를 고쳤다면 `index.html`의 `?v=YYYYMMDD`도 같은 날짜로 올려야 방문자 브라우저가 예전 파일을 쓰지 않습니다(`_headers`가 정적 파일을 1시간 캐시).
 

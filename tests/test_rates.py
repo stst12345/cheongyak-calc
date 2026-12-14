@@ -27,7 +27,12 @@ def is_range(v):
 
 
 print("\n[1] data/rates.json 구조")
-check("updatedAt", RATES.get("updatedAt"), "2026-12-14")
+# 기준일은 매일 자동 갱신되므로 날짜를 고정하지 않고 형식만 본다.
+check("updatedAt 형식(YYYY-MM-DD)", bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", RATES.get("updatedAt") or "")), True)
+version = re.search(r"const RATES_VERSION = '(\d{8})';", APP)
+check("RATES_VERSION = 기준일", version.group(1) if version else None,
+      (RATES.get("updatedAt") or "").replace("-", ""))
+check("출처 표기(금융감독원)", "금융감독원" in RATES.get("sourceSummary", "") and "finlife" in RATES.get("sourceSummary", ""), True)
 check("은행 5곳", len(RATES.get("banks", [])), 5)
 check("은행 이름", [b["name"] for b in RATES["banks"]],
       ["KB국민은행", "신한은행", "하나은행", "우리은행", "NH농협은행"])
