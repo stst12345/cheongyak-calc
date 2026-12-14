@@ -126,6 +126,16 @@ def _check_err(result):
 
 
 # ------------------------------------------------------- 응답 → 은행별 범위
+def _one_line(text):
+    """공시 원문의 줄바꿈·연속 공백을 한 칸으로 눌러 한 줄로 만든다.
+
+    실제 공시에는 'KB주택담보대출변동\\n(일반자금)' 처럼 상품명이 여러 줄로
+    들어오는 경우가 있다. 그대로 JS 문자열에 넣으면 문자열이 끊겨 앱 전체가
+    실행되지 않으므로, 표시용 이름은 한 줄로 정리해 둔다.
+    """
+    return re.sub(r"\s+", " ", str(text)).strip()
+
+
 def index_products(pages):
     """(회사코드, 상품코드) → {상품명, 회사명} 표와 옵션 목록을 펼친다.
 
@@ -136,8 +146,8 @@ def index_products(pages):
     for result in pages:
         for item in result.get("baseList") or []:
             products[(item.get("fin_co_no"), item.get("fin_prdt_cd"))] = {
-                "name": item.get("fin_prdt_nm") or "",
-                "company": item.get("kor_co_nm") or "",
+                "name": _one_line(item.get("fin_prdt_nm") or ""),
+                "company": _one_line(item.get("kor_co_nm") or ""),
             }
         for option in result.get("optionList") or []:
             options.append(option)
@@ -284,7 +294,17 @@ def js_literal(value, indent=2):
         lines = [f"{pad}  {js_literal(x, indent + 2)}," for x in value]
         return "[\n" + "\n".join(lines) + f"\n{pad}]"
     if isinstance(value, str):
-        return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
+        # 줄바꿈·탭 같은 제어문자를 그대로 넣으면 JS 문자열이 끊긴다 → 이스케이프
+        escaped = (
+            value.replace("\\", "\\\\")
+            .replace("'", "\\'")
+            .replace("\r", "\\r")
+            .replace("\n", "\\n")
+            .replace("\t", "\\t")
+            .replace("\u2028", "\\u2028")
+            .replace("\u2029", "\\u2029")
+        )
+        return "'" + escaped + "'"
     if isinstance(value, bool):
         return "true" if value else "false"
     if value is None:

@@ -574,7 +574,7 @@
     sourceSummary: '금융상품통합비교공시시스템(금융감독원) 금융회사 상품정보 · finlife.fss.or.kr 2026년 11월 공시 · 아파트 담보·분할상환 최저~최고 금리 · 2026-12-14 확인',
     marketRange: { asOf: '2026-12-10', fixedLabel: '5년 고정·주기형', fixedRange: [4.37, 6.36], variableLabel: '6개월 변동', variableRange: [4.51, 6.65], source: '뉴시스·파이낸셜뉴스 2026-12-10 보도(5대 은행 공시 금리)' },
     banks: [
-      { id: 'kb', name: 'KB국민은행', short: 'KB국민', fixedRange: [4.79, 5.29], fixedProduct: 'KB스타 아파트담보대출 고정금리', variableRange: [5.24, 6.14], variableProduct: 'KB스타 아파트담보대출 변동금리', url: 'https://obank.kbstar.com/quics?page=C016530', urlLabel: 'KB국민은행 대출 안내' },
+      { id: 'kb', name: 'KB국민은행', short: 'KB국민', fixedRange: [4.79, 5.29], fixedProduct: 'KB스타 아파트담보대출 혼합금리(주택자금) 고정금리', variableRange: [5.24, 6.14], variableProduct: 'KB주택담보대출변동 (일반자금) 변동금리', url: 'https://obank.kbstar.com/quics?page=C016530', urlLabel: 'KB국민은행 대출 안내' },
       { id: 'shinhan', name: '신한은행', short: '신한', fixedRange: [4.48, 5.88], fixedProduct: '신한주택대출(아파트) 고정금리', variableRange: [4.45, 5.85], variableProduct: '신한주택대출(아파트) 변동금리', url: 'https://www.shinhan.com/hpe/index.jsp', urlLabel: '신한은행 홈페이지' },
       { id: 'hana', name: '하나은행', short: '하나', fixedRange: [4.8, 6.0], fixedProduct: '하나원큐아파트론2 고정금리', variableRange: [4.77, 5.97], variableProduct: '하나원큐아파트론2 변동금리', url: 'https://www.kebhana.com/', urlLabel: '하나은행 홈페이지' },
       { id: 'woori', name: '우리은행', short: '우리', fixedRange: [4.96, 6.16], fixedProduct: '우리아파트론 고정금리', variableRange: [4.32, 5.52], variableProduct: '우리아파트론 변동금리', url: 'https://spot.wooribank.com/pot/Dream?withyou=CQPNC0013', urlLabel: '우리은행 주택담보대출 안내' },

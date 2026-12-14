@@ -159,6 +159,31 @@ def main():
     except UR.UpdateError as exc:
         check("미등록 인증키 예외", "FINLIFE_API_KEY" in str(exc), True)
 
+    print("\n[7] 상품명에 줄바꿈이 섞여 와도 app.js가 깨지지 않는가")
+    check("공시 이름 한 줄 정리", UR._one_line("KB주택담보대출변동\n(일반자금)"),
+          "KB주택담보대출변동 (일반자금)")
+    multiline = sample_result()
+    for item in multiline["baseList"]:
+        if item["fin_co_no"] == "0010927" and "변동" in item["fin_prdt_nm"]:
+            item["fin_prdt_nm"] = "KB주택담보대출변동\n(일반자금)"  # 실제 공시 원문 형태
+    data7, _changed7, _warn7 = UR.build_rates(current, [multiline], today)
+    check("결과 값에 줄바꿈이 남지 않음",
+          any("\n" in str(b.get("variableProduct", "")) for b in data7["banks"]), False)
+
+    rough = json.loads(json.dumps(data7))  # 혹시 다른 경로로 줄바꿈이 들어와도
+    rough["banks"][0]["variableProduct"] = "줄바꿈\n상품명"
+    patched7 = UR.patch_app_js(rough)
+    ctx7 = quickjs.Context()
+    ctx7.eval("var Intl = { NumberFormat: function(){ this.format = function(n){ return String(n); }; } };"
+              "var window = {}; var document = { readyState: 'loading', addEventListener: function(){} };")
+    try:
+        ctx7.eval(patched7)
+        check("줄바꿈 상품명으로 만든 app.js 실행", "ok", "ok")
+        fallback7 = json.loads(ctx7.eval("JSON.stringify(window.__DIAG.RATES_FALLBACK)"))
+        check("줄바꿈 문자열 이스케이프", fallback7["banks"][0]["variableProduct"], "줄바꿈\n상품명")
+    except quickjs.JSException as exc:  # noqa: BLE001 - 실패 내용을 그대로 보여 준다
+        check("줄바꿈 상품명으로 만든 app.js 실행", f"JSException: {exc}", "ok")
+
     print("\n" + ("금리 자동 갱신 테스트 통과 ✅" if not fails else f"실패 {len(fails)}건: {fails}"))
     return 1 if fails else 0
 
