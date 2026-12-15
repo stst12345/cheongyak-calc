@@ -565,13 +565,13 @@
   /* ------------------------------------------------------------------ */
   /* 5. 금융권 금리 시세 (data/rates.json → 실패 시 아래 기본값)         */
   /* ------------------------------------------------------------------ */
-  const RATES_VERSION = '20261215';
+  const RATES_VERSION = '20261216';
 
   // data/rates.json 을 못 불러와도 화면이 비지 않도록 같은 값으로 대체합니다.
   // 이 블록은 scripts/update_rates.py 가 data/rates.json 과 함께 다시 씁니다. 손으로 고치지 마세요.
   const RATES_FALLBACK = {
-    updatedAt: '2026-12-15',
-    sourceSummary: '금융상품통합비교공시시스템(금융감독원) 금융회사 상품정보 · finlife.fss.or.kr 2026년 11월 공시 · 아파트 담보·분할상환 최저~최고 금리 · 2026-12-15 확인',
+    updatedAt: '2026-12-16',
+    sourceSummary: '금융상품통합비교공시시스템(금융감독원) 금융회사 상품정보 · finlife.fss.or.kr 2026년 11월 공시 · 아파트 담보·분할상환 최저~최고 금리 · 2026-12-16 확인',
     marketRange: { asOf: '2026-12-10', fixedLabel: '5년 고정·주기형', fixedRange: [4.37, 6.36], variableLabel: '6개월 변동', variableRange: [4.51, 6.65], source: '뉴시스·파이낸셜뉴스 2026-12-10 보도(5대 은행 공시 금리)' },
     banks: [
       { id: 'kb', name: 'KB국민은행', short: 'KB국민', fixedRange: [4.79, 5.29], fixedProduct: 'KB스타 아파트담보대출 혼합금리(주택자금) 고정금리', variableRange: [5.24, 6.14], variableProduct: 'KB주택담보대출변동 (일반자금) 변동금리', url: 'https://obank.kbstar.com/quics?page=C016530', urlLabel: 'KB국민은행 대출 안내' },
