@@ -565,20 +565,20 @@
   /* ------------------------------------------------------------------ */
   /* 5. 금융권 금리 시세 (data/rates.json → 실패 시 아래 기본값)         */
   /* ------------------------------------------------------------------ */
-  const RATES_VERSION = '20261221';
+  const RATES_VERSION = '20261222';
 
   // data/rates.json 을 못 불러와도 화면이 비지 않도록 같은 값으로 대체합니다.
   // 이 블록은 scripts/update_rates.py 가 data/rates.json 과 함께 다시 씁니다. 손으로 고치지 마세요.
   const RATES_FALLBACK = {
-    updatedAt: '2026-12-21',
-    sourceSummary: '금융상품통합비교공시시스템(금융감독원) 금융회사 상품정보 · finlife.fss.or.kr 2026년 11월 공시 · 아파트 담보·분할상환 최저~최고 금리 · 2026-12-21 확인',
+    updatedAt: '2026-12-22',
+    sourceSummary: '금융상품통합비교공시시스템(금융감독원) 금융회사 상품정보 · finlife.fss.or.kr 2026년 12월 공시 · 아파트 담보·분할상환 최저~최고 금리 · 2026-12-22 확인',
     marketRange: { asOf: '2026-12-10', fixedLabel: '5년 고정·주기형', fixedRange: [4.37, 6.36], variableLabel: '6개월 변동', variableRange: [4.51, 6.65], source: '뉴시스·파이낸셜뉴스 2026-12-10 보도(5대 은행 공시 금리)' },
     banks: [
-      { id: 'kb', name: 'KB국민은행', short: 'KB국민', fixedRange: [4.79, 5.29], fixedProduct: 'KB스타 아파트담보대출 혼합금리(주택자금) 고정금리', variableRange: [5.24, 6.14], variableProduct: 'KB주택담보대출변동 (일반자금) 변동금리', url: 'https://obank.kbstar.com/quics?page=C016530', urlLabel: 'KB국민은행 대출 안내' },
-      { id: 'shinhan', name: '신한은행', short: '신한', fixedRange: [4.48, 5.88], fixedProduct: '신한주택대출(아파트) 고정금리', variableRange: [4.45, 5.85], variableProduct: '신한주택대출(아파트) 변동금리', url: 'https://www.shinhan.com/hpe/index.jsp', urlLabel: '신한은행 홈페이지' },
-      { id: 'hana', name: '하나은행', short: '하나', fixedRange: [4.8, 6.0], fixedProduct: '하나원큐아파트론2 고정금리', variableRange: [4.77, 5.97], variableProduct: '하나원큐아파트론2 변동금리', url: 'https://www.kebhana.com/', urlLabel: '하나은행 홈페이지' },
-      { id: 'woori', name: '우리은행', short: '우리', fixedRange: [4.96, 6.16], fixedProduct: '우리아파트론 고정금리', variableRange: [4.32, 5.52], variableProduct: '우리아파트론 변동금리', url: 'https://spot.wooribank.com/pot/Dream?withyou=CQPNC0013', urlLabel: '우리은행 주택담보대출 안내' },
-      { id: 'nh', name: 'NH농협은행', short: 'NH농협', fixedRange: [4.56, 6.36], fixedProduct: 'NH주택담보대출 고정금리', variableRange: [4.48, 6.48], variableProduct: 'NH주택담보대출 변동금리', url: 'https://banking.nonghyup.com/nhbank.html', urlLabel: 'NH농협은행 인터넷뱅킹' },
+      { id: 'kb', name: 'KB국민은행', short: 'KB국민', fixedRange: [4.67, 5.17], fixedProduct: 'KB스타 아파트담보대출 혼합금리(주택자금) 고정금리', variableRange: [5.33, 6.23], variableProduct: 'KB주택담보대출변동 (일반자금) 변동금리', url: 'https://obank.kbstar.com/quics?page=C016530', urlLabel: 'KB국민은행 대출 안내' },
+      { id: 'shinhan', name: '신한은행', short: '신한', fixedRange: [4.21, 5.61], fixedProduct: '신한주택대출(아파트) 고정금리', variableRange: [4.46, 5.86], variableProduct: '신한주택대출(아파트) 변동금리', url: 'https://www.shinhan.com/hpe/index.jsp', urlLabel: '신한은행 홈페이지' },
+      { id: 'hana', name: '하나은행', short: '하나', fixedRange: [4.52, 5.72], fixedProduct: '하나원큐아파트론2 고정금리', variableRange: [4.84, 6.04], variableProduct: '하나원큐아파트론2 변동금리', url: 'https://www.kebhana.com/', urlLabel: '하나은행 홈페이지' },
+      { id: 'woori', name: '우리은행', short: '우리', fixedRange: [4.58, 5.78], fixedProduct: '우리아파트론 고정금리', variableRange: [4.8, 6.0], variableProduct: '우리아파트론 변동금리', url: 'https://spot.wooribank.com/pot/Dream?withyou=CQPNC0013', urlLabel: '우리은행 주택담보대출 안내' },
+      { id: 'nh', name: 'NH농협은행', short: 'NH농협', fixedRange: [4.42, 6.22], fixedProduct: 'NH주택담보대출 고정금리', variableRange: [4.61, 6.61], variableProduct: 'NH주택담보대출 변동금리', url: 'https://banking.nonghyup.com/nhbank.html', urlLabel: 'NH농협은행 인터넷뱅킹' },
     ],
     policyRates: [
       { id: 'didimdol', name: '내집마련 디딤돌대출', org: '주택도시기금', rateRange: [2.85, 4.15], rateLabel: '부부합산 소득·만기별 연 2.85~4.15%', applyRate: 3.8, applyLabel: '30년·소득 4천~7천만원 구간 3.80%', fixed: false, summary: '무주택 세대주 · 부부합산 연소득 6천만원 이하(생애최초 7천만원·신혼 8.5천만원) · 5억원 이하 85㎡ 이하 주택', limitLabel: '최대 2억원 (생애최초 2.4억·신혼 3.2억)', note: '지방 소재 주택은 0.2%p 차감, 순수 고정금리는 0.3%p 가산, 우대금리 최대 0.5%p', asOf: '2026년 11월 기준(12월 동결)', url: 'https://nhuf.molit.go.kr/', urlLabel: '주택도시기금 포털' },

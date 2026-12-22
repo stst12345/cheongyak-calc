@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "title": "오늘의 금융권 주담대 금리 시세",
-  "sourceSummary": "금융상품통합비교공시시스템(금융감독원) 금융회사 상품정보 · finlife.fss.or.kr 2026년 11월 공시 · 아파트 담보·분할상환 최저~최고 금리 · 2026-12-21 확인",
+  "sourceSummary": "금융상품통합비교공시시스템(금융감독원) 금융회사 상품정보 · finlife.fss.or.kr 2026년 12월 공시 · 아파트 담보·분할상환 최저~최고 금리 · 2026-12-22 확인",
   "marketNote": "2026년 12월 10일 기준 5대 은행 신규 취급 금리는 6개월 변동 연 4.51~6.65%, 5년 고정(주기·혼합형) 연 4.37~6.36%였습니다(뉴시스 보도). 표의 값은 전월 신규 취급 실적을 반영한 공시 금리라 같은 날짜의 최저·최고와 0.1~0.3%p 차이가 날 수 있습니다.",
   "marketRange": {
     "asOf": "2026-12-10",
@@ -16,9 +16,9 @@
       "id": "kb",
       "name": "KB국민은행",
       "short": "KB국민",
-      "fixedRange": [4.79, 5.29],
+      "fixedRange": [4.67, 5.17],
       "fixedProduct": "KB스타 아파트담보대출 혼합금리(주택자금) 고정금리",
-      "variableRange": [5.24, 6.14],
+      "variableRange": [5.33, 6.23],
       "variableProduct": "KB주택담보대출변동 (일반자금) 변동금리",
       "url": "https://obank.kbstar.com/quics?page=C016530",
       "urlLabel": "KB국민은행 대출 안내"
@@ -27,9 +27,9 @@
       "id": "shinhan",
       "name": "신한은행",
       "short": "신한",
-      "fixedRange": [4.48, 5.88],
+      "fixedRange": [4.21, 5.61],
       "fixedProduct": "신한주택대출(아파트) 고정금리",
-      "variableRange": [4.45, 5.85],
+      "variableRange": [4.46, 5.86],
       "variableProduct": "신한주택대출(아파트) 변동금리",
       "url": "https://www.shinhan.com/hpe/index.jsp",
       "urlLabel": "신한은행 홈페이지"
@@ -38,9 +38,9 @@
       "id": "hana",
       "name": "하나은행",
       "short": "하나",
-      "fixedRange": [4.8, 6.0],
+      "fixedRange": [4.52, 5.72],
       "fixedProduct": "하나원큐아파트론2 고정금리",
-      "variableRange": [4.77, 5.97],
+      "variableRange": [4.84, 6.04],
       "variableProduct": "하나원큐아파트론2 변동금리",
       "url": "https://www.kebhana.com/",
       "urlLabel": "하나은행 홈페이지"
@@ -49,9 +49,9 @@
       "id": "woori",
       "name": "우리은행",
       "short": "우리",
-      "fixedRange": [4.96, 6.16],
+      "fixedRange": [4.58, 5.78],
       "fixedProduct": "우리아파트론 고정금리",
-      "variableRange": [4.32, 5.52],
+      "variableRange": [4.8, 6.0],
       "variableProduct": "우리아파트론 변동금리",
       "url": "https://spot.wooribank.com/pot/Dream?withyou=CQPNC0013",
       "urlLabel": "우리은행 주택담보대출 안내"
@@ -60,9 +60,9 @@
       "id": "nh",
       "name": "NH농협은행",
       "short": "NH농협",
-      "fixedRange": [4.56, 6.36],
+      "fixedRange": [4.42, 6.22],
       "fixedProduct": "NH주택담보대출 고정금리",
-      "variableRange": [4.48, 6.48],
+      "variableRange": [4.61, 6.61],
       "variableProduct": "NH주택담보대출 변동금리",
       "url": "https://banking.nonghyup.com/nhbank.html",
       "urlLabel": "NH농협은행 인터넷뱅킹"
@@ -108,6 +108,6 @@
     "2026년 12월 현재 5년 고정(주기·혼합형) 금리가 6개월 변동보다 낮은 구간이 많습니다. 단기 금리(코픽스·은행채 6개월)가 오르고 장기 금리(은행채 5년)는 내린 영향입니다.",
     "금리는 수시로 바뀝니다. 실행 전에 은행 앱의 개인별 금리 조회나 상담으로 확인하세요."
   ],
-  "dclsMonth": "2026-11",
+  "dclsMonth": "2026-12",
   "attribution": "금융상품통합비교공시시스템(금융감독원) 금융회사 상품정보"
 }
